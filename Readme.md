@@ -1,4 +1,4 @@
-# 🧠 Flask + Ollama API
+# Flask + Ollama API
 
 Este proyecto expone una API usando Flask que se conecta con un modelo local servido por [Ollama](https://ollama.com/). A continuación se detallan los pasos para instalar y ejecutar todo correctamente.
 
@@ -9,9 +9,7 @@ Este proyecto expone una API usando Flask que se conecta con un modelo local ser
 - Python 3.10+
 - `pip`
 - [Ollama instalado](https://ollama.com/)
-- Windows (estas instrucciones usan `set` para variables de entorno; para Linux/macOS ver nota abajo)
-
----
+- Windows (las instrucciones usan `set` para variables de entorno; para Linux/macOS ver nota abajo)
 
 ## 📦 Instalación de dependencias
 
@@ -19,6 +17,7 @@ Este proyecto expone una API usando Flask que se conecta con un modelo local ser
 pip install -r requirements.txt
 pip install requests
 ```
+
 
 ## ⚙ Variables de entorno
 Antes de ejecutar los servidores, asegúrate de definir las variables de entorno necesarias:
@@ -28,8 +27,19 @@ export FLASK_ENV=development
 export OLLAMA_HOST=0.0.0.0:11434
 ```
 
+## Uso de archivos gguf
+* Descomprimir los archivos que se encuentran en las carpetas Ollama0.5Chat y Ollama7BChat
+* Abrir un terminal ubicado en las respectivas carpetas donde se encuentran los `.gguf` para registrar los modelos. Ejecutar lo siguiente
+```bash
+ollama create CUSTOM_MODEL_NAME -f Modelfile
+```
+* Comprobar que el modelo se haya registrado mediante el comando:
+```bash
+ollama list
+```
+
 ## Servidor Ollama
-Ejeuctar ollama como servidor en un terminal.
+Ejecutar ollama como servidor en un terminal.
 ```bash
 ollama serve
 ```
