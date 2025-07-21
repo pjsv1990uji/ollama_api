@@ -13,6 +13,9 @@ HEADERS = {
     "Content-Type": "application/json"
 }
 
+QWEN_MODEL_05_CHAT = 'peritajes-custom-05'
+QWEN_MODEL_7B_CHAT = 'qwen7B-tuned'
+
 INSTRUCTION = """
   Eres un experto en análisis de informes de peritajes, se te pide que analices el texto extraido del informe PDF y obtengas los campos detallados más adelante , aunque los títulos o nombres cambien, y los devuelvas en formato diccionario de python, sin repetir claves. 
   Usa sinónimos y contexto para identificarlos correctamente.
@@ -96,7 +99,7 @@ def predict_ollama_05():
         ### Response:""".format(prompt_usuario, texto)
 
     payload = {
-        "model": 'peritajes-custom-05',
+        "model": QWEN_MODEL_05_CHAT,
         "prompt": prompt_final,
         "stream": False
     }
@@ -136,7 +139,7 @@ def predict_ollama_7B():
         """
 
     payload = {
-        "model": 'qwen7B-tuned',
+        "model": QWEN_MODEL_7B_CHAT,
         "prompt": prompt,
         "stream": False
     }

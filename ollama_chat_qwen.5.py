@@ -1,5 +1,6 @@
 import ast
 import ollama
+from ollama_api import QWEN_MODEL_05_CHAT
 
 instruction_prompt = """
   Eres un experto en análisis de informes de peritajes, se te pide que analices el texto extraido del informe PDF y obtengas los campos detallados más adelante , aunque los títulos o nombres cambien, y los devuelvas en formato diccionario de python, sin repetir claves. 
@@ -34,19 +35,19 @@ instruction_prompt = """
 
 context = """Resumen Encargo
     Peritación de Reclamación de daños (Particulares) Modalidad
-    04/01/2019 Fecha efecto póliza
-    1658213632 Número póliza
-    Ramo de la póliza 15689 - COMERCIO XXI 2006 - HOST (Comercios)
-    935915651 Telf. Gestionador
-     Sandra Camprubí Costa Gestionador
-    Número de siniestro 24452231
+    05/12/2019 Fecha efecto póliza
+    1421524725 Número póliza
+    Ramo de la póliza 486451 - COMERCIO XXI 2024 - HOST (Comercios)
+    681293475 Telf. Gestionador
+    Usuario Inventado Gestionador
+    Número de siniestro 123456789
     Protección jurídica Tipo de siniestro
     19/05/2021 16:52 Fecha y hora del encargo
-    Compañía SEG BILBAO
-     ALTEANA RESTAURACIO S.L Tomador
+    Compañía Aseguradora Test
+     ALTALA TEST S.L Tomador
     Provincia ALICANTE
-    Localidad Altea
-    SANT PERE 30 (VARIAS SITUACIONES) - 03590 ALTEA Domicilio
+    Localidad Inventada
+    SANT PEDRO 156 - 186165 Inevntada Domicilio
     Bar Descripción del Riesgo Asegurado
     Riesgo asegurado
     Datos Generales
@@ -59,15 +60,15 @@ context = """Resumen Encargo
     USTED EN ESTE SINIESTRO. PONGASE INMEDIATAMENTE EN CONTACTO 
     CON EL PARA LA VALORACION Y POSTERI
     Parte del siniestro
-    Indicaciones de Salvador Pallás Gargallo: - Observaciones del tramitador
-    Teléfono 1 646470575 (DE 00:00 A 00:00)
-    DESCONOCIDO ALTEANA RESTAURACIO S.L Persona contacto
+    Indicaciones de Salvador Asegurado: - Observaciones del tramitador
+    Teléfono 1 692394227 (DE 00:00 A 00:00)
+    DESCONOCIDO ALTALA TEST S.L Persona contacto
     Persona contacto y teléfono(s)
 """
 
 prompt = "A continuación, se encuentra el texto obtenido del PDF a analizar.\n\n{}".format(context)
 response = ollama.chat(
-    model='my-qwen25-finetuned',
+    model=QWEN_MODEL_05_CHAT,
     messages=[
         {"role": "system", "content": instruction_prompt},
         {"role": "user", "content": prompt},

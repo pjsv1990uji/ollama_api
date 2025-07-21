@@ -15,7 +15,6 @@ Este proyecto expone una API usando Flask que se conecta con un modelo local ser
 
 ```bash
 pip install -r requirements.txt
-pip install requests
 ```
 
 
@@ -38,11 +37,24 @@ ollama create CUSTOM_MODEL_NAME -f Modelfile
 ollama list
 ```
 
-## Servidor Ollama
-Ejecutar ollama como servidor en un terminal.
+## Configuración Ollama
+1. Instalar el modelo Qwen2.5-7B. Si desea ejecutarlo para probar el modelo utilice el comando `run`. 
+```bash
+ollama pull qwen2.5
+ollama run qwen2.5
+```
+
+2. Ejecutar ollama como servidor en un terminal.
 ```bash
 ollama serve
 ```
 
+## Configuracion APP Flask
+En el archivo `ollama_api.py` colocar el mismo nombre con el que se definieron los modelos entrenados en las siguientes variables:
+```bash
+QWEN_MODEL_05_CHAT = ''
+QWEN_MODEL_7B_CHAT = ''
+```
+
 ## Verificación
-Puedes probar que todo está funcionando enviando una solicitud POST al endpoint que hayas definido en ollama_api.py.
+Puedes probar que todo está funcionando enviando una solicitud POST a los endpoint que esta definido en ollama_api.py, o puede ejecutar cualquiera de los archivos Python con el nombre de: `ollama_chat_qwenYY.py`.
